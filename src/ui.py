@@ -2,6 +2,10 @@
 import sys
 import os
 import signal
+# PySide6 lives in ~/.venv, not in system Python — inject it before importing
+_venv_site = os.path.expanduser('~/.venv/lib/python3.12/site-packages')
+if _venv_site not in sys.path:
+    sys.path.insert(0, _venv_site)
 from PySide6 import QtCore, QtWidgets, QtGui
 from PySide6.QtCore import QTimer
 from PySide6.QtWidgets import QPlainTextEdit

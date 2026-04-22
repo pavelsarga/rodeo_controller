@@ -37,6 +37,12 @@ install(PROGRAMS
     RENAME policy_teleop
 )
 
+install(PROGRAMS
+    src/ui_real.py
+    DESTINATION lib/${PROJECT_NAME}
+    RENAME ui_real
+)
+
 # Install resource marker for ament
 install(FILES resource/${PROJECT_NAME}
     DESTINATION share/ament_index/resource_index/packages
